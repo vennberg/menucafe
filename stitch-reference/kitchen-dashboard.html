@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CaféMenu | Kitchen Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#d8c3ae",
+                        "primary-container": "#c8a96e",
+                        "on-surface-variant": "#d0c5b5",
+                        "tertiary-container": "#ff8f69",
+                        "surface-tint": "#e3c285",
+                        "tertiary": "#ffb8a1",
+                        "on-secondary": "#3b2e1f",
+                        "secondary-container": "#534434",
+                        "surface-bright": "#453630",
+                        "primary": "#e5c487",
+                        "outline-variant": "#4d463a",
+                        "outline": "#998f81",
+                        "on-secondary-container": "#c6b29d",
+                        "background": "#1c110c",
+                        "surface-container-low": "#251913",
+                        "on-primary": "#402d00",
+                        "surface-variant": "#40322c",
+                        "surface-container": "#291d17",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "inverse-primary": "#735b28",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-fixed-variant": "#534434",
+                        "primary-fixed": "#ffdea3",
+                        "secondary-fixed": "#f5dfc9",
+                        "on-tertiary": "#5d1900",
+                        "surface": "#1c110c",
+                        "on-tertiary-container": "#792300",
+                        "on-background": "#f5ded5",
+                        "primary-fixed-dim": "#e3c285",
+                        "surface-container-lowest": "#160c07",
+                        "on-primary-fixed": "#261900",
+                        "inverse-surface": "#f5ded5",
+                        "surface-dim": "#1c110c",
+                        "surface-container-high": "#342721",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#533d0c",
+                        "surface-container-highest": "#40322c",
+                        "on-tertiary-fixed": "#390c00",
+                        "on-tertiary-fixed-variant": "#822803",
+                        "secondary": "#d8c3ae",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#25190c",
+                        "on-surface": "#f5ded5",
+                        "on-primary-fixed-variant": "#594312",
+                        "inverse-on-surface": "#3b2d27"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.grain-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDrdB8UZdMARHXnrlaQnKiD1BiqOgMtHv-PqHdOrY3cvC7rjmGnaRXmMLOLGUcVtcKMmtCgr6nQYfs3250ibX8z8SMr2oS5iRXqmL_1uTEFCdZ2eUyuBzhLsy4jEsujItUJxpGp3cJG9DI6dk_vIy6-5cDvaZX9COe-ouH0fAjZIs8LqHZSDDO5IslRC3O7WDKuydmtoGFhLYe0S7HJiMgjJV3657PlQGVkcnPg_S94v-J_VToC9UM3SrL7huxQ7CvVHKAYCgWBQkmD);
+    opacity: 0.03;
+    pointer-events: none
+    }
+@keyframes pulse-soft {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        } 50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+        }
+    }
+.animate-pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite
+    }</style>
+</head>
+<body class="bg-surface-container-lowest font-body text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<div class="flex h-screen overflow-hidden">
+<!-- Navigation Drawer (SideNav) -->
+<aside class="hidden lg:flex flex-col h-full py-8 bg-[#1c110c] h-screen w-64 border-r border-[#291d17]">
+<div class="px-6">
+<h2 class="text-lg font-serif text-[#e5c487] mb-8">KITCHEN COMMAND</h2>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center text-[#40322c] px-6 py-3 hover:bg-[#251913] duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-sans font-medium tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center text-[#e5c487] bg-[#291d17] border-l-4 border-[#e5c487] px-6 py-3 duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined mr-3">timer</span>
+<span class="font-sans font-medium tracking-wide">Live Orders</span>
+</a>
+<a class="flex items-center text-[#40322c] px-6 py-3 hover:bg-[#251913] duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+<span class="font-sans font-medium tracking-wide">Inventory</span>
+</a>
+<a class="flex items-center text-[#40322c] px-6 py-3 hover:bg-[#251913] duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined mr-3">analytics</span>
+<span class="font-sans font-medium tracking-wide">Analytics</span>
+</a>
+<a class="flex items-center text-[#40322c] px-6 py-3 hover:bg-[#251913] duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-sans font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center px-6 py-4 bg-[#1c110c]/85 backdrop-blur-lg border-none shadow-none">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#e5c487]">coffee</span>
+<h1 class="text-2xl font-serif text-[#e5c487] tracking-tight italic">CaféMenu</h1>
+</div>
+<div class="h-6 w-px bg-[#40322c]"></div>
+<span class="text-[#40322c] font-body text-base">Painel da Cozinha</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#40322c] text-sm">schedule</span>
+<span class="text-[#e5c487] font-mono text-sm tracking-widest">14:35</span>
+</div>
+<button class="flex items-center gap-2 text-[#40322c] hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<span class="material-symbols-outlined text-[#e5c487]">shopping_bag</span>
+</div>
+</header>
+<!-- Kanban Layout -->
+<section class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-0 p-0 overflow-hidden">
+<!-- Novos Column -->
+<div class="flex flex-col bg-[#1a0f0a] border-r border-[#2a1a12]">
+<div class="flex items-center justify-between px-6 py-4 bg-[#2a1a12]">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-[#E8734A] animate-pulse-soft shadow-[0_0_8px_rgba(232,115,74,0.6)]"></div>
+<h2 class="text-on-surface font-semibold tracking-wide uppercase text-sm">Novos</h2>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary-container px-2.5 py-0.5 rounded-full text-xs font-bold">4</span>
+</div>
+<div class="flex-1 overflow-y-auto p-3 space-y-3">
+<!-- Order Card 1 -->
+<div class="bg-[#2A1A12] rounded-xl p-4 border-l-4 border-[#E8734A] shadow-lg">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="font-mono text-[#e5c487] text-lg font-bold leading-none">#0047</p>
+<p class="text-[#40322c] text-xs mt-1">14:32</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="bg-[#e5c487]/10 text-[#e5c487] px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-tighter">Mesa 5</span>
+<span class="flex items-center gap-1 text-[#E8734A] text-[10px] font-medium">
+<span class="material-symbols-outlined text-xs">timer</span> 3 min
+                                    </span>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between items-center">
+<p class="text-[#e5c487] font-medium">2x Cappuccino</p>
+</div>
+<p class="text-[#40322c] text-xs italic bg-[#1c110c] p-2 rounded-lg border border-[#291d17]/50">
+                                    "Cappuccino sem açúcar"
+                                </p>
+</div>
+<button class="w-full bg-gradient-to-r from-[#D4A843] to-[#c8a96e] text-[#402d00] font-bold py-2 rounded-lg text-sm hover:brightness-110 active:scale-95 transition-all">
+                                Preparando
+                            </button>
+</div>
+<!-- Placeholder for more items -->
+<div class="bg-[#2A1A12] rounded-xl p-4 border-l-4 border-[#E8734A] opacity-60">
+<div class="flex justify-between items-start mb-3">
+<p class="font-mono text-[#e5c487] text-lg font-bold leading-none">#0046</p>
+<span class="bg-[#e5c487]/10 text-[#e5c487] px-2 py-1 rounded-lg text-[10px] font-bold uppercase">Mesa 2</span>
+</div>
+<p class="text-[#e5c487] font-medium">1x Espresso Double</p>
+</div>
+</div>
+</div>
+<!-- Preparando Column -->
+<div class="flex flex-col bg-[#1a0f0a] border-r border-[#2a1a12]">
+<div class="flex items-center justify-between px-6 py-4 bg-[#2a1a12]">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-[#D4A843] shadow-[0_0_8px_rgba(212,168,67,0.4)]"></div>
+<h2 class="text-on-surface font-semibold tracking-wide uppercase text-sm">Preparando</h2>
+</div>
+<span class="bg-primary/10 text-primary px-2.5 py-0.5 rounded-full text-xs font-bold">2</span>
+</div>
+<div class="flex-1 overflow-y-auto p-3 space-y-3">
+<div class="bg-[#2A1A12] rounded-xl p-4 border-l-4 border-[#D4A843] shadow-lg">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="font-mono text-[#e5c487] text-lg font-bold">#0045</p>
+<p class="text-[#40322c] text-xs mt-1">14:15</p>
+</div>
+<span class="bg-[#e5c487]/10 text-[#e5c487] px-2 py-1 rounded-lg text-[10px] font-bold uppercase">Mesa 8</span>
+</div>
+<div class="space-y-1 mb-4">
+<p class="text-[#e5c487] font-medium">1x Croissant Almond</p>
+<p class="text-[#e5c487] font-medium">1x Flat White</p>
+</div>
+<button class="w-full bg-[#5A9E6F] text-[#1c110c] font-bold py-2 rounded-lg text-sm hover:brightness-110 active:scale-95 transition-all">
+                                Pronto
+                            </button>
+</div>
+</div>
+</div>
+<!-- Pronto Column -->
+<div class="flex flex-col bg-[#1a0f0a]">
+<div class="flex items-center justify-between px-6 py-4 bg-[#2a1a12]">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-[#5A9E6F] shadow-[0_0_8px_rgba(90,158,111,0.4)]"></div>
+<h2 class="text-on-surface font-semibold tracking-wide uppercase text-sm">Pronto</h2>
+</div>
+<span class="bg-secondary-fixed-dim/10 text-secondary-fixed-dim px-2.5 py-0.5 rounded-full text-xs font-bold">1</span>
+</div>
+<div class="flex-1 overflow-y-auto p-3 space-y-3">
+<!-- Empty State -->
+<div class="border-2 border-dashed border-[#2a1a12] rounded-xl p-8 flex flex-col items-center justify-center text-center opacity-40">
+<span class="material-symbols-outlined text-4xl mb-2">done_all</span>
+<p class="text-sm font-body">Pedidos prontos aparecerão aqui</p>
+</div>
+<div class="bg-[#2A1A12] rounded-xl p-4 border-l-4 border-[#5A9E6F] shadow-lg">
+<div class="flex justify-between items-start mb-3">
+<div>
+<p class="font-mono text-[#e5c487] text-lg font-bold">#0042</p>
+<p class="text-[#40322c] text-xs mt-1">14:05</p>
+</div>
+<span class="bg-[#e5c487]/10 text-[#e5c487] px-2 py-1 rounded-lg text-[10px] font-bold uppercase">Balcão</span>
+</div>
+<div class="space-y-1 mb-4">
+<p class="text-[#e5c487] font-medium">1x Iced Latte</p>
+</div>
+<button class="w-full bg-[#40322c] text-[#e5c487] font-bold py-2 rounded-lg text-sm hover:bg-[#291d17] transition-all">
+                                Arquivar
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Responsive Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#1c110c]/90 backdrop-blur-2xl rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center text-[#40322c] px-3 py-1 hover:text-[#e5c487] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#e5c487] font-bold bg-[#291d17] rounded-xl px-3 py-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">coffee_maker</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#40322c] px-3 py-1 hover:text-[#e5c487] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#40322c] px-3 py-1 hover:text-[#e5c487] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

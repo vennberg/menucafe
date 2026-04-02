@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#d8c3ae",
+            "primary-container": "#c8a96e",
+            "on-surface-variant": "#d0c5b5",
+            "tertiary-container": "#ff8f69",
+            "surface-tint": "#e3c285",
+            "tertiary": "#ffb8a1",
+            "on-secondary": "#3b2e1f",
+            "secondary-container": "#534434",
+            "surface-bright": "#453630",
+            "primary": "#e5c487",
+            "outline-variant": "#4d463a",
+            "outline": "#998f81",
+            "on-secondary-container": "#c6b29d",
+            "background": "#1c110c",
+            "surface-container-low": "#251913",
+            "on-primary": "#402d00",
+            "surface-variant": "#40322c",
+            "surface-container": "#291d17",
+            "tertiary-fixed-dim": "#ffb59d",
+            "inverse-primary": "#735b28",
+            "tertiary-fixed": "#ffdbd0",
+            "on-secondary-fixed-variant": "#534434",
+            "primary-fixed": "#ffdea3",
+            "secondary-fixed": "#f5dfc9",
+            "on-tertiary": "#5d1900",
+            "surface": "#1c110c",
+            "on-tertiary-container": "#792300",
+            "on-background": "#f5ded5",
+            "primary-fixed-dim": "#e3c285",
+            "surface-container-lowest": "#160c07",
+            "on-primary-fixed": "#261900",
+            "inverse-surface": "#f5ded5",
+            "surface-dim": "#1c110c",
+            "surface-container-high": "#342721",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "on-primary-container": "#533d0c",
+            "surface-container-highest": "#40322c",
+            "on-tertiary-fixed": "#390c00",
+            "on-tertiary-fixed-variant": "#822803",
+            "secondary": "#d8c3ae",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#25190c",
+            "on-surface": "#f5ded5",
+            "on-primary-fixed-variant": "#594312",
+            "inverse-on-surface": "#3b2d27"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "serif": ["Playfair Display", "serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #1c110c;
+      position: relative;
+    }
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased overflow-x-hidden max-w-[375px] mx-auto min-h-screen bg-surface">
+<div class="grain-overlay"></div>
+<!-- iOS Status Bar Placeholder (Cream Tonal) -->
+<div class="w-full h-11 flex justify-between items-center px-8 text-on-surface-variant text-[12px] font-semibold">
+<span>9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">battery_very_low</span>
+</div>
+</div>
+<!-- TopAppBar Component -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center px-6 py-4 bg-[#1c110c]/85 backdrop-blur-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">coffee</span>
+<h1 class="text-2xl font-serif text-[#e5c487] tracking-tight italic">CaféMenu</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#e5c487] hover:opacity-80 transition-opacity">location_on</span>
+<span class="material-symbols-outlined text-[#e5c487] hover:opacity-80 transition-opacity">shopping_bag</span>
+</div>
+</header>
+<main class="pb-32">
+<!-- Category Bar -->
+<div class="w-full bg-[#1e1210] py-3 flex overflow-x-auto gap-3 px-6 scroll-smooth items-center sticky top-[64px] z-40">
+<button class="flex-none px-5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-bold font-label tracking-wide">Cafés</button>
+<button class="flex-none px-5 py-1.5 rounded-full border border-primary/20 text-on-surface-variant text-xs font-medium font-label tracking-wide">Doces</button>
+<button class="flex-none px-5 py-1.5 rounded-full border border-primary/20 text-on-surface-variant text-xs font-medium font-label tracking-wide">Salgados</button>
+<button class="flex-none px-5 py-1.5 rounded-full border border-primary/20 text-on-surface-variant text-xs font-medium font-label tracking-wide">Bebidas Geladas</button>
+<button class="flex-none px-5 py-1.5 rounded-full border border-primary/20 text-on-surface-variant text-xs font-medium font-label tracking-wide">Especiais</button>
+</div>
+<!-- Section Title -->
+<div class="px-6 mt-8 mb-6">
+<h2 class="text-primary font-serif text-2xl tracking-wide">Cafés</h2>
+<div class="w-12 h-[2px] bg-primary/40 mt-1"></div>
+</div>
+<!-- Product Grid -->
+<div class="px-6 grid grid-cols-2 gap-x-3 gap-y-8">
+<!-- Card 1: Cappuccino -->
+<div class="flex flex-col group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-500" data-alt="top view of artisan cappuccino with complex heart latte art in a dark ceramic cup on espresso wood table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD62Qw4eX21S16AwWsgBoMDq1gRxNi-q2Jsp0Y1GLi54iexLeqf6nlEBmR6ynqZjwAc02_k9xoVjf-cHa90fuiRQ5LZPzj6BL8yr4PGedTFUc5vlABGqjQ2tll-sgYZjBOkk6z6YxNiEKJMe9V3QJsLjf3_CHhr6t9ujufo9LUAkyuv9cRvaKtzkgUDj21zZCZCGTFLdPpAWD83Vek4tlVIjmw-7IO4Gh2bIx9zuWYDGsF0DHDUiCD6TFc2CU_1DkD3_8oDHF8UL6I6"/>
+</div>
+<div class="flex flex-col flex-grow">
+<h3 class="font-serif text-on-surface text-[15px] leading-tight mb-1">Cappuccino</h3>
+<p class="font-body text-outline text-[12px] leading-tight mb-3 line-clamp-2">Espresso, steamed milk, and silky micro-foam.</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-serif text-primary text-base font-bold">R$ 12,90</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Espresso -->
+<div class="flex flex-col group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-500" data-alt="dark dramatic macro shot of a single espresso shot with rich golden crema in a small white cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOxcS4jOz4j1yHfuwgSZ38r-y-GkictPuK4bnT0iXNuhDTwjcNcI-gC9xD_fPbptndFh-iXWa8zbMDmiSoLg8NX33zcCJmEoqLUfqLYRSuCEngBcDNQ-FM7Z6x5qzZF4sV5a9B-kw9YZYy1aBLnYDsee9UKJNGcxUuCOM6d0I8lqXXRt3TOtU-tn02o09t1KKjh2JEzRkKTqW7zajZ1zDzsWRHy6m8-knQfwa3DUcndaQ9zuzwJZFBncDBK3MjsjUKN9JPEekjldFr"/>
+</div>
+<div class="flex flex-col flex-grow">
+<h3 class="font-serif text-on-surface text-[15px] leading-tight mb-1">Espresso</h3>
+<p class="font-body text-outline text-[12px] leading-tight mb-3 line-clamp-2">Pure intense energy in a single shot.</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-serif text-primary text-base font-bold">R$ 8,50</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Iced Latte -->
+<div class="flex flex-col group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-500" data-alt="layered iced latte with swirling milk and dark coffee over ice cubes in a tall glass, warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA0Sv0-TD_yz5s7jhgmEfLX1Q42q20Bp7ULuRCMeG5aUkSQcNAr5GcFKI4Etcx_V_XuaJ1VFYs8Q2LQhJ7dO-OZ9f4ZXgUxlcx2SfqSFgXpnFjGfId6jHu5k2gvOhaN5MnaPZligkbUByMzfB6yUff2Y0lz-1pZBf9g2LQLH6QYF1ne1TfY2xNmyUMAESWUs-DYw6CJW4M5QlcM52EsmSJGmMqgyKRr3LfhD6dkZUruX0SJiLxjg2WudHJIEvmY-yqHxJJDVtVewM_"/>
+</div>
+<div class="flex flex-col flex-grow">
+<h3 class="font-serif text-on-surface text-[15px] leading-tight mb-1">Iced Latte</h3>
+<p class="font-body text-outline text-[12px] leading-tight mb-3 line-clamp-2">Chilled espresso over milk and ice.</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-serif text-primary text-base font-bold">R$ 14,90</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Mocha -->
+<div class="flex flex-col group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-500" data-alt="luxurious caffe mocha with whipped cream and chocolate drizzle in a ceramic mug, atmospheric cafe background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_RlKrTvy8mOnB0g6k4SvGCCodqeM3FsGSZkJN03FiBgT4SLQSYmJ-nB-URoEfjwbLpVPD7pgWg9zq0JnhpCdVn7Q7maDi1twrh6CBBdMvtiDDzd57ATnMngF0ID4bKl9a2QPqvGObmC-797g6p8Hj2BktMTXEsffwsjHCXzn6CBdKPNxI2j92Jg0rZLcUMOhyTsNZ2QZcmYE0o7BPAq4cTVrTrYC9xUuKMe0MHzo3VrhzOAH5TbLhFJmQjC21m8SB-65Zvz8DqnLk"/>
+</div>
+<div class="flex flex-col flex-grow">
+<h3 class="font-serif text-on-surface text-[15px] leading-tight mb-1">Mocha</h3>
+<p class="font-body text-outline text-[12px] leading-tight mb-3 line-clamp-2">Rich chocolate meeting dark espresso.</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-serif text-primary text-base font-bold">R$ 15,90</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Flat White -->
+<div class="flex flex-col group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-500" data-alt="flat white coffee with smooth microfoam texture in a matte black cup on a rustic wooden tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3o2ZeplNWh4RsZLFohRzL86t1xYNOea7TdtcvaKiFAeBntr4nvKmYIWSh5-V4RT7FhA3srfitVH3rWxudgv_MQ84rpeRYfYAPnhUyy7g304mi_IzfyC322W4VzkCMgAMTzpBJ62-qyhvkuKxLILk08yXRmWWsyuopxCKNy-gGmd85VgoS7cTCQlBxh9RruTq7hSjkiAWM_KiHvHVsfYYJ-5-hkf7ph0uChhLOD3DVRLVSNl2gLEuXCWTZ3DYgMVRrAMJQheijCsWw"/>
+</div>
+<div class="flex flex-col flex-grow">
+<h3 class="font-serif text-on-surface text-[15px] leading-tight mb-1">Flat White</h3>
+<p class="font-body text-outline text-[12px] leading-tight mb-3 line-clamp-2">Double shot with velvet micro-foam.</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-serif text-primary text-base font-bold">R$ 13,50</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6: Macchiato -->
+<div class="flex flex-col group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-500" data-alt="espresso macchiato in a small glass with a dollop of white foam on top, moody dark brown setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLh9jAN2ow_j6XIHRip8gKrhvRnL1qcNpyPiHlZDSEL8X9x8SSGmlxj4aMQo2QDD6IexXwMkIAvSGSSA6Wzu9nd_9dTmAU8HH1CNrOAuxHASzwACbWzkbdO6_Z2z6Y9huQIeTGAtEEF5E6teta0A_trHHpxmsBM9ayTHUA2Il-QJsXhaUyF4BAlZZVmDaSs4uZpfxG-yK21B6WKGPCNL-0pcxalnWPp8v2JocczEg1J2mL5CSAWWIU2rMw-NzRzzP8gmeIjvGcnpF0"/>
+</div>
+<div class="flex flex-col flex-grow">
+<h3 class="font-serif text-on-surface text-[15px] leading-tight mb-1">Macchiato</h3>
+<p class="font-body text-outline text-[12px] leading-tight mb-3 line-clamp-2">Espresso stained with a touch of foam.</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-serif text-primary text-base font-bold">R$ 9,90</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button: Cart -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.5)] flex items-center justify-center z-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-3xl">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-[#ff4d4d] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-surface">3</span>
+</button>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#1c110c]/90 backdrop-blur-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)] rounded-t-2xl">
+<div class="flex flex-col items-center justify-center text-[#40322c] px-3 py-1 hover:text-[#e5c487] transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#e5c487] font-bold bg-[#291d17] rounded-xl px-3 py-1">
+<span class="material-symbols-outlined">coffee_maker</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#40322c] px-3 py-1 hover:text-[#e5c487] transition-colors">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#40322c] px-3 py-1 hover:text-[#e5c487] transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="font-sans text-[10px] uppercase tracking-widest mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

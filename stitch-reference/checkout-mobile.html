@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Noto+Serif:ital,wght@0,700;1,700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#d8c3ae",
+            "primary-container": "#c8a96e",
+            "on-surface-variant": "#d0c5b5",
+            "tertiary-container": "#ff8f69",
+            "surface-tint": "#e3c285",
+            "tertiary": "#ffb8a1",
+            "on-secondary": "#3b2e1f",
+            "secondary-container": "#534434",
+            "surface-bright": "#453630",
+            "primary": "#e5c487",
+            "outline-variant": "#4d463a",
+            "outline": "#998f81",
+            "on-secondary-container": "#c6b29d",
+            "background": "#1c110c",
+            "surface-container-low": "#251913",
+            "on-primary": "#402d00",
+            "surface-variant": "#40322c",
+            "surface-container": "#291d17",
+            "tertiary-fixed-dim": "#ffb59d",
+            "inverse-primary": "#735b28",
+            "tertiary-fixed": "#ffdbd0",
+            "on-secondary-fixed-variant": "#534434",
+            "primary-fixed": "#ffdea3",
+            "secondary-fixed": "#f5dfc9",
+            "on-tertiary": "#5d1900",
+            "surface": "#1c110c",
+            "on-tertiary-container": "#792300",
+            "on-background": "#f5ded5",
+            "primary-fixed-dim": "#e3c285",
+            "surface-container-lowest": "#160c07",
+            "on-primary-fixed": "#261900",
+            "inverse-surface": "#f5ded5",
+            "surface-dim": "#1c110c",
+            "surface-container-high": "#342721",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "on-primary-container": "#533d0c",
+            "surface-container-highest": "#40322c",
+            "on-tertiary-fixed": "#390c00",
+            "on-tertiary-fixed-variant": "#822803",
+            "secondary": "#d8c3ae",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#25190c",
+            "on-surface": "#f5ded5",
+            "on-primary-fixed-variant": "#594312",
+            "inverse-on-surface": "#3b2d27"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>body {
+    background-color: #1c110c;
+    color: #f5ded5;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.texture-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCBUAGkBSLQgi1IRwIV4Xwm9USZwVa1LEe2Ia0jABnCO0aQovX40xzw4a-bqOg-9BqKkiPHS8ar5z6N_pGQVJ3WY-htc-A9A4fpVsnFfRkjLfu0r0HWd2hySqtv7Yzr1-iWUAKrPCVDCzHybvB071MARRrZ-57aTKAw-3aWRorP6NtUxFw6usxDzhfYDPF4Kkv-_4qpgftKPJl6XxewzghG1HRaBcQUNeDUxjNLiy8McHd_wFCtkLr2Uf_-Z5xccgjXTE2yCMaMnU3J);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex items-center justify-center min-h-screen p-0 m-0 overflow-x-hidden">
+<div class="texture-overlay"></div>
+<!-- Mobile Canvas (375x812px) -->
+<main class="w-[375px] h-[812px] bg-background relative flex flex-col overflow-y-auto overflow-x-hidden shadow-2xl scrollbar-hide">
+<!-- iOS Style Status Bar -->
+<div class="h-11 w-full px-6 flex justify-between items-center text-on-surface/80">
+<span class="text-xs font-semibold">9:41</span>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_full</span>
+</div>
+</div>
+<!-- Header -->
+<header class="h-16 flex items-center px-6 bg-[#251913] sticky top-0 z-50">
+<button class="mr-4">
+<span class="material-symbols-outlined text-secondary">arrow_back_ios</span>
+</button>
+<h1 class="font-headline text-[20px] text-primary italic">Seu Pedido</h1>
+</header>
+<!-- Content -->
+<section class="flex-1 px-6 pt-6 pb-24 space-y-8">
+<!-- Cart Items List -->
+<div class="space-y-[10px]">
+<!-- Item 1 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up of a perfectly poured cappuccino with latte art in a dark ceramic cup on a wooden surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr75gYh4nosBfw3LRp5uW5f-b9xSaT5s6HeApS7TsIGzqBWLJWljEA1p8cLs6QbwqIUYswhN39Fa9Kv9WSBK-cWJbrKnzwZZBJDmNpxy-lFnCO-IqV381hm1IMISDwTAwWDPWPEylgol4lnjEcc6L9J-G3rTThSBnPS4aIWYRLGous7Bv0QABebforWBG-UhtD639zKcywqF0MG5G4QGxzGPYy7GgXuJR2kQQt7DKSk4grZh_rz-Kx215rHZ65g7lY17S9-rrMBFud"/>
+</div>
+<div class="flex-1">
+<h3 class="text-[15px] font-semibold text-on-surface leading-none">Cappuccino Italiano</h3>
+<p class="text-[13px] text-outline mt-1">R$ 12,90</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container rounded-full px-1 py-1">
+<button class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="text-[15px] font-medium text-on-surface w-4 text-center">2</span>
+<button class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<span class="text-[14px] font-semibold text-primary min-w-[65px] text-right">R$ 25,80</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Double shot of espresso in a glass cup with thick crema and dark moody background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLPlVqj09JYNJox8uBfFAyLT1aQWvJ0RkaHYNKhBp3UHmHfnc-FXmEjekv5Dwg0sVjKSF48yAaW_iH7WWUyjOG-m5XSFY2bBuwe_zg5_5yTG11AwXlLPrev8MV1Hw2s2eSO95cKDLidq61RnmyXojN7qExm5uh8YbKcfXETJCIHcWYovY56N6m7X1Pw26qkSAqP7OoM9cWPyIjnXvyZCsfE2XZUhyNBYP0CqrjKW-sRVknFBNTR8dww9Kfp7rZS9n2GLMyjkwUVBrx"/>
+</div>
+<div class="flex-1">
+<h3 class="text-[15px] font-semibold text-on-surface leading-none">Espresso Duplo</h3>
+<p class="text-[13px] text-outline mt-1">R$ 8,90</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container rounded-full px-1 py-1">
+<button class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="text-[15px] font-medium text-on-surface w-4 text-center">1</span>
+<button class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<span class="text-[14px] font-semibold text-primary min-w-[65px] text-right">R$ 8,90</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Delicious flaky chocolate croissant on a rustic plate with moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgTq34-rY0Mh5ZuqvmxTLaubfJ82vpmgb8uKb4Qzf2hTs7mpF6WylG__2u-g49yfQNiBJTB9OabKznmlv3-gP_eV0Hw5yq0Z6MTEGVbYCGAOvJRe_n7MNQAIk9bcc75G7ZHS_zI9lKwm4bF35DnB726MqUYbZchwQilo_-z76u0z24s3VJ8oGp4o3B6S2T2eLIN6I2WN8iMMOFFPa4sGZX9BLhr32KVdLKmpkIMQSOL_CATQXg_6JS5Kx3BM2g7iDtk8jzxpQxydLQ"/>
+</div>
+<div class="flex-1">
+<h3 class="text-[15px] font-semibold text-on-surface leading-none">Croissant Chocolate</h3>
+<p class="text-[13px] text-outline mt-1">R$ 10,90</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container rounded-full px-1 py-1">
+<button class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="text-[15px] font-medium text-on-surface w-4 text-center">3</span>
+<button class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<span class="text-[14px] font-semibold text-primary min-w-[65px] text-right">R$ 32,70</span>
+</div>
+</div>
+</div>
+<!-- Order Details Form -->
+<div class="space-y-6">
+<!-- Table Input -->
+<div class="space-y-2">
+<label class="text-[14px] text-on-surface block font-medium">Número da Mesa</label>
+<div class="relative">
+<input class="w-full bg-[#251913] border-primary border h-12 px-4 rounded-xl text-on-surface font-medium focus:ring-0 focus:outline-none" type="text" value="Mesa 5"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary opacity-50">table_restaurant</span>
+</div>
+</div>
+<!-- Observations -->
+<div class="space-y-2">
+<label class="text-[14px] text-on-surface block font-medium">Observações (opcional)</label>
+<textarea class="w-full bg-[#251913] border-primary border p-4 rounded-xl text-on-surface font-medium focus:ring-0 focus:outline-none resize-none" rows="3">Cappuccino sem açúcar</textarea>
+</div>
+</div>
+<!-- Order Summary -->
+<div class="pt-4 border-t border-outline-variant/30 space-y-3">
+<div class="flex justify-between items-center text-[14px]">
+<span class="text-outline">Itens: 6</span>
+<span class="text-on-surface-variant">Subtotal: R$ 67,40</span>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="font-headline text-[18px] text-on-surface italic">Total</span>
+<span class="font-headline text-[20px] text-primary">R$ 67,40</span>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="flex flex-col items-center gap-6 pt-2">
+<div class="w-full">
+<button class="w-full h-[52px] rounded-xl bg-gradient-to-r from-primary-container to-[#B8955A] shadow-lg shadow-black/30 flex items-center justify-center active:scale-[0.98] transition-all">
+<span class="font-headline text-[17px] text-on-primary">Enviar Pedido</span>
+</button>
+<p class="text-[11px] text-outline text-center mt-3 opacity-80">Pedido enviado direto para a cozinha</p>
+</div>
+<a class="text-primary text-[14px] font-medium underline underline-offset-4 decoration-primary/40 hover:text-white transition-colors" href="#">
+          Voltar ao cardápio
+        </a>
+</div>
+</section>
+<!-- Bottom Spacer for home indicator -->
+<div class="h-8 w-full"></div>
+</main>
+</body></html>
